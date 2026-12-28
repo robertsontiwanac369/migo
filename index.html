@@ -140,7 +140,7 @@
           <div class="mt-3 migo-tagline-badge">
             <span>🔥</span>
             <span class="tagline-text">Naay isugo, ipapalit, ipakuha o ipadala?</span>
-            <span class="tagline-brand"><span class="accent-orange">MIGO</span> — Mamalihog ka!</span>
+            <span class="tagline-brand"><span class="accent-orange">MIGO</span> — Pamalihog nah!</span>
             <span>⚡</span>
           </div>
         </div>
@@ -2068,13 +2068,17 @@
       document.getElementById('dropoff-coords-label').textContent = `${dropoffLatLng.label} (${dropoffLatLng.lat.toFixed(4)}, ${dropoffLatLng.lng.toFixed(4)})`;
       document.getElementById('pickup-gmaps-link').href = `https://www.google.com/maps?q=${pickupLatLng.lat},${pickupLatLng.lng}`;
       document.getElementById('dropoff-gmaps-link').href = `https://www.google.com/maps?q=${dropoffLatLng.lat},${dropoffLatLng.lng}`;
-      if (routeLine) {
-        routeLine.setPath([
-          { lat: pickupLatLng.lat, lng: pickupLatLng.lng },
-          { lat: dropoffLatLng.lat, lng: dropoffLatLng.lng }
-        ]);
-      }
       updateHighValueCODPrompt();
+      if (routeLine) {
+        try {
+          routeLine.setPath([
+            { lat: pickupLatLng.lat, lng: pickupLatLng.lng },
+            { lat: dropoffLatLng.lat, lng: dropoffLatLng.lng }
+          ]);
+        } catch (e) {
+          console.warn('Map route line skipped:', e.message);
+        }
+      }
       return { km: Number(km.toFixed(2)), fee, budget };
     }
 
