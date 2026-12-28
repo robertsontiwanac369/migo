@@ -2140,8 +2140,17 @@
 
     async function initBookingMap() {
       if (bookingMap) return;
-      gMapsLib = await google.maps.importLibrary('maps');
-      gMarkerLib = await google.maps.importLibrary('marker');
+      try {
+        gMapsLib = await google.maps.importLibrary('maps');
+        gMarkerLib = await google.maps.importLibrary('marker');
+      } catch (err) {
+        console.error('Google Maps failed to load:', err);
+        const mapEl = document.getElementById('booking-map');
+        if (mapEl) {
+          mapEl.innerHTML = `<div class="h-full flex items-center justify-center p-4 text-center text-xs text-rose-400">Map failed to load: ${err.message}</div>`;
+        }
+        return;
+      }
 
       bookingMap = new gMapsLib.Map(document.getElementById('booking-map'), {
         center: { lat: IPIL_CENTER[0], lng: IPIL_CENTER[1] },
