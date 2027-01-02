@@ -1,4 +1,4 @@
-const CACHE_NAME = 'migo-delivery-v1.2';
+const CACHE_NAME = 'migo-delivery-v1.3';
 const ASSETS = [
   './',
   './index.html',
